@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal developer profile card for Navaneeth P — Web Development Intern at ApnoAI and Computer Science student." />
+  <title>Navaneeth P — Developer Profile Card | ApnoAI Task 2</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- React 18 CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone (compiles JSX in the browser; no npm build required) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base reset & smooth rendering */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Background canvases for Dark and Light themes */
+    .canvas-dark {
+      background:
+        radial-gradient(ellipse 80% 55% at 15% 15%, rgba(37, 99, 235, 0.16), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 85%, rgba(14, 116, 144, 0.14), transparent 60%),
+        linear-gradient(145deg, #050912 0%, #0a1122 52%, #070d1a 100%);
+    }
+
+    .canvas-light {
+      background:
+        radial-gradient(ellipse 80% 55% at 15% 15%, rgba(59, 130, 246, 0.11), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 85%, rgba(14, 165, 233, 0.09), transparent 60%),
+        linear-gradient(145deg, #eef2f8 0%, #f8fafc 50%, #e9eff7 100%);
+    }
+
+    /* Subtle floating ambient orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-secondary {
+      animation-delay: -9s;
+      animation-duration: 22s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+    }
+
+    /* Glassmorphism card surfaces */
+    .card-dark {
+      background: rgba(13, 21, 38, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow:
+        0 28px 60px -18px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+
+    .card-light {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 24px 54px -18px rgba(15, 23, 42, 0.14),
+        0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    /* Cover header subtle geometric grid */
+    .cover-dark {
+      background:
+        linear-gradient(125deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.72) 55%, rgba(12, 74, 110, 0.45) 100%);
+    }
+
+    .cover-light {
+      background:
+        linear-gradient(125deg, #0f172a 0%, #1e3a5f 55%, #1d4ed8 100%);
+    }
+
+    .cover-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 95%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 95%);
+    }
+
+    /* Card entrance animation */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .animate-card-enter {
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Gentle avatar entrance */
+    @keyframes avatarEnter {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-avatar-enter {
+      animation: avatarEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    /* Subtle animated avatar ring border */
+    @keyframes ringRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-ring-spin {
+      background: conic-gradient(from 0deg, #3b82f6, #38bdf8, rgba(59, 130, 246, 0.15), #6366f1, #3b82f6);
+      animation: ringRotate 9s linear infinite;
+    }
+
+    /* Availability dot pulse */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.65); opacity: 0; }
+    }
+
+    .pulse-ring {
+      animation: softPulse 2.4s ease-out infinite;
+    }
+
+    /* Toast slide-up animation */
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate3d(-50%, 14px, 0) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0) scale(1);
+      }
+    }
+
+    .animate-toast-in {
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Accessible keyboard focus ring */
+    :focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    /* Smooth theme transition */
+    .theme-transition {
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Respect user reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb,
+      .animate-card-enter,
+      .animate-avatar-enter,
+      .avatar-ring-spin,
+      .pulse-ring,
+      .animate-toast-in {
+        animation: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Root mount point for React -->
+  <div id="root"></div>
+
+  <!-- React Application (Single-file JSX compiled by Babel) -->
+  <script type="text/babel">
+    // Destructure hooks from the global React object loaded via CDN
+    const { useState, useEffect, useRef, useCallback } = React;
+
+    // =========================================================================
+    // PROFILE CONFIGURATION (Passed into components as props)
+    // =========================================================================
+    // Replace empty github / linkedin strings with your real profile URLs
+    // when ready (e.g. "https://github.com/your-username").
+    const PROFILE_DATA = {
+      name: "Navaneeth P",
+      initials: "NP",
+      role: "Web Development Intern at ApnoAI",
+      title: "Aspiring Software Developer",
+      education: "Computer Science and Engineering",
+      college: "Sri Shakthi Institute of Engineering and Technology",
+      location: "Coimbatore, Tamil Nadu, India",
+      email: "navaneeth9788@gmail.com",
+      availability: "Open to Internships and Opportunities",
+      bio: "I am a Computer Science and Engineering student and Web Development Intern at ApnoAI with a passion for software development and modern web technologies. I enjoy building responsive, user-friendly applications and exploring innovative solutions through full-stack development and artificial intelligence.",
+      avatar: "./profile.jpg",
+      primarySkills: ["Java", "React", "JavaScript"],
+      additionalSkills: [
+        "Python",
+        "HTML5",
+        "CSS3",
+        "Node.js",
+        "MongoDB",
+        "AI & ML",
+        "Git and GitHub",
+        "Data Structures and Algorithms",
+      ],
+      social: {
+        // Configurable placeholders — do not invent URLs.
+        github: "https://github.com/nava-07",
+        linkedin: "",
+        email: "mailto:navaneeth9788@gmail.com",
+      },
+      footerCredit: "Designed & Developed by Navaneeth P",
+      footerMeta: "ApnoAI • Web Development Internship • Task 02",
+    };
+
+    const THEME_STORAGE_KEY = "apnoai_task2_theme_preference";
+
+    // Safely read theme from localStorage (handles private mode / file:// errors)
+    function readSavedTheme() {
+      try {
+        const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "dark" || saved === "light") {
+          return saved === "dark";
+        }
+      } catch (err) {
+        // Ignore storage errors gracefully
+      }
+      return true; // Default to refined dark mode
+    }
+
+    // Safely save theme preference to localStorage
+    function writeSavedTheme(isDark) {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+      } catch (err) {
+        // Ignore storage errors gracefully
+      }
+    }
+
+    // =========================================================================
+    // SVG ICON HELPERS (Lightweight, crisp inline vector icons)
+    // =========================================================================
+    function SkillIcon({ skill, className = "w-3.5 h-3.5" }) {
+      switch (skill) {
+        case "React":
+          return (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" />
+            </svg>
+          );
+        case "JavaScript":
+          return (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M10.5 10v5.5a1.5 1.5 0 0 1-3 0" strokeLinecap="round" />
+              <path d="M16.5 11.2c-.3-.8-1-1.2-1.8-1.2-1 0-1.7.6-1.7 1.4 0 2 3.7 1.3 3.7 3.5 0 .9-.8 1.6-1.9 1.6-.9 0-1.6-.4-2-1.1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          );
+        case "Java":
+          return (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M17 8h1.5a2.5 2.5 0 0 1 0 5H17" />
+              <path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z" />
+              <path d="M8.5 3.5c0 1.2 1 1.5 1 2.7" />
+              <path d="M12.5 3.5c0 1.2 1 1.5 1 2.7" />
+              <path d="M4 21h14" />
+            </svg>
+          );
+        default:
+          return (
+            <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          );
+      }
+    }
+
+    // =========================================================================
+    // COMPONENT: ThemeToggle
+    // Reusable button that receives current theme and click handler via props.
+    // =========================================================================
+    function ThemeToggle({ isDark, onToggle }) {
+      return (
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={isDark}
+          title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          className={`fixed top-4 right-4 sm:top-5 sm:right-5 z-30 flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium border theme-transition cursor-pointer backdrop-blur-md shadow-lg hover:scale-[1.03] active:scale-95 ${
+            isDark
+              ? "bg-slate-900/75 text-slate-200 border-slate-700/70 hover:bg-slate-800/90 hover:border-blue-500/50"
+              : "bg-white/85 text-slate-700 border-slate-200/90 hover:bg-white hover:border-blue-400/60"
+          }`}
+        >
+          {/* Conditional rendering: show Sun in dark mode, Moon in light mode */}
+          {isDark ? (
+            <svg className="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          ) : (
+            <svg className="w-4 h-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          )}
+          <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
+        </button>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: AvailabilityBadge
+    // Displays current internship/opportunity availability with a subtle pulse.
+    // =========================================================================
+    function AvailabilityBadge({ text, isDark }) {
+      return (
+        <div
+          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium border theme-transition ${
+            isDark
+              ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/25"
+              : "bg-emerald-50 text-emerald-700 border-emerald-200"
+          }`}
+        >
+          <span className="relative flex h-2 w-2 flex-shrink-0" aria-hidden="true">
+            <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span>{text}</span>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: Avatar
+    // Displays profile photo with animated border ring and initials fallback.
+    // Uses React state (hasError) to gracefully handle a missing image file.
+    // =========================================================================
+    function Avatar({ src, name, initials, isDark }) {
+      // STATE: tracks whether the profile image failed to load
+      const [hasError, setHasError] = useState(false);
+
+      // Reset error state if src prop ever changes
+      useEffect(() => {
+        setHasError(false);
+      }, [src]);
+
+      return (
+        <div className="relative w-24 h-24 sm:w-28 sm:h-28 animate-avatar-enter flex-shrink-0">
+          {/* Subtle rotating gradient ring */}
+          <div className="avatar-ring-spin absolute inset-0 rounded-full p-[2.5px] opacity-85" aria-hidden="true" />
+
+          {/* Inner masked frame */}
+          <div
+            className={`relative w-full h-full rounded-full p-[3px] ${
+              isDark ? "bg-slate-900" : "bg-white"
+            } theme-transition`}
+          >
+            {/* Conditional rendering: show photo if available, otherwise initials */}
+            {!hasError && src ? (
+              <img
+                src={src}
+                alt={`Profile photo of ${name}`}
+                onError={() => setHasError(true)}
+                className="w-full h-full rounded-full object-cover object-[50%_20%]"
+              />
+            ) : (
+              <div
+                role="img"
+                aria-label={`${name} avatar initials`}
+                className={`w-full h-full rounded-full flex items-center justify-center font-display font-bold text-2xl sm:text-3xl tracking-tight select-none ${
+                  isDark
+                    ? "bg-gradient-to-br from-slate-800 via-blue-950 to-slate-900 text-blue-200"
+                    : "bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white"
+                }`}
+              >
+                {initials}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: SkillBadge
+    // Interactive pill badge for primary and secondary technical skills.
+    // =========================================================================
+    function SkillBadge({ skill, isDark, primary = false }) {
+      const baseClasses =
+        "inline-flex items-center gap-1.5 rounded-full font-medium border theme-transition transition-transform duration-200 hover:-translate-y-0.5 select-none";
+
+      if (primary) {
+        return (
+          <span
+            className={`${baseClasses} px-3.5 py-1.5 text-xs sm:text-[13px] ${
+              isDark
+                ? "bg-blue-500/10 text-blue-200 border-blue-400/25 hover:bg-blue-500/20 hover:border-blue-400/50"
+                : "bg-blue-50/90 text-blue-800 border-blue-200/90 hover:bg-blue-100 hover:border-blue-300"
+            }`}
+          >
+            <SkillIcon skill={skill} className={`w-3.5 h-3.5 ${isDark ? "text-blue-400" : "text-blue-600"}`} />
+            {skill}
+          </span>
+        );
+      }
+
+      return (
+        <span
+          className={`${baseClasses} px-3 py-1 text-xs ${
+            isDark
+              ? "bg-slate-800/65 text-slate-300 border-slate-700/70 hover:bg-slate-800 hover:text-white hover:border-slate-500/70"
+              : "bg-slate-100/90 text-slate-700 border-slate-200/90 hover:bg-slate-200/70 hover:text-slate-900 hover:border-slate-300"
+          }`}
+        >
+          {skill}
+        </span>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: SocialLink
+    // Accessible icon button for GitHub, LinkedIn, and Email.
+    // Safely handles empty/placeholder URLs without opening broken links.
+    // =========================================================================
+    function SocialLink({ label, href, icon, isDark, isExternal = false, onPlaceholderClick }) {
+      const hasValidHref = Boolean(href && href.trim().length > 0);
+      const className = `group relative inline-flex items-center justify-center w-10 h-10 rounded-xl border theme-transition transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${
+        isDark
+          ? "bg-slate-800/60 text-slate-300 border-slate-700/70 hover:bg-slate-800 hover:text-white hover:border-blue-400/45"
+          : "bg-slate-100/80 text-slate-700 border-slate-200/90 hover:bg-white hover:text-blue-700 hover:border-blue-300 hover:shadow-sm"
+      }`;
+
+      if (!hasValidHref) {
+        return (
+          <button
+            type="button"
+            onClick={() => onPlaceholderClick && onPlaceholderClick(label)}
+            aria-label={`${label} link not configured yet`}
+            aria-disabled="true"
+            title={`${label} (configure URL in PROFILE_DATA)`}
+            className={`${className} opacity-65 cursor-pointer`}
+          >
+            {icon}
+          </button>
+        );
+      }
+
+      return (
+        <a
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          aria-label={label}
+          title={label}
+          className={className}
+        >
+          {icon}
+        </a>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: ContactButton
+    // Action buttons for emailing ("Contact Me") and copying email address.
+    // =========================================================================
+    function ContactButton({
+      href,
+      onClick,
+      variant = "primary",
+      isDark,
+      children,
+      ariaLabel,
+      ariaPressed,
+      className = "",
+    }) {
+      const shared =
+        "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold theme-transition transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap";
+
+      const styles =
+        variant === "primary"
+          ? isDark
+            ? "bg-blue-600 text-white hover:bg-blue-500 shadow-lg shadow-blue-950/50 border border-blue-500/40"
+            : "bg-slate-900 text-white hover:bg-slate-800 shadow-md shadow-slate-900/15 border border-slate-900"
+          : variant === "connected"
+          ? "bg-emerald-600 text-white hover:bg-emerald-500 shadow-md shadow-emerald-950/30 border border-emerald-500/40"
+          : isDark
+          ? "bg-slate-800/70 text-slate-200 hover:bg-slate-800 border border-slate-700/80 hover:border-slate-500/70"
+          : "bg-white text-slate-800 hover:bg-slate-50 border border-slate-200 hover:border-slate-300 shadow-sm";
+
+      if (href) {
+        return (
+          <a href={href} aria-label={ariaLabel} className={`${shared} ${styles} ${className}`}>
+            {children}
+          </a>
+        );
+      }
+
+      return (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={ariaLabel}
+          aria-pressed={ariaPressed}
+          className={`${shared} ${styles} ${className}`}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: ToastNotification
+    // Accessible live-region toast shown after copying email or placeholder taps.
+    // =========================================================================
+    function ToastNotification({ message, isDark }) {
+      if (!message) return null;
+
+      return (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 animate-toast-in flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border shadow-2xl backdrop-blur-md max-w-[92vw] ${
+            isDark
+              ? "bg-slate-900/95 text-slate-100 border-blue-500/35"
+              : "bg-slate-900 text-white border-slate-700"
+          }`}
+        >
+          <svg className="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <span className="truncate">{message}</span>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: ProfileCard (Preserved core component from ApnoAI starter)
+    // Receives profile data & theme controls as props; manages UI-only state.
+    // =========================================================================
+    function ProfileCard({
+      name,
+      initials,
+      role,
+      title,
+      education,
+      college,
+      location,
+      email,
+      availability,
+      bio,
+      avatar,
+      primarySkills,
+      additionalSkills,
+      social,
+      footerCredit,
+      footerMeta,
+      isDark,
+      onNotify,
+    }) {
+      // STATE: preserves the original starter's Connect button toggle
+      const [isConnected, setIsConnected] = useState(false);
+
+      // STATE: controls visibility of the optional expanded skills section
+      const [showMoreSkills, setShowMoreSkills] = useState(false);
+
+      // STATE: temporary label feedback on the Copy Email button
+      const [copied, setCopied] = useState(false);
+
+      const copyResetRef = useRef(null);
+
+      // Cleanup timer on unmount
+      useEffect(() => {
+        return () => {
+          if (copyResetRef.current) clearTimeout(copyResetRef.current);
+        };
+      }, []);
+
+      // EVENT HANDLER: toggle Connect button state
+      const handleConnectToggle = () => {
+        setIsConnected((prev) => {
+          const next = !prev;
+          onNotify(next ? `Connected with ${name}` : `Removed connection with ${name}`);
+          return next;
+        });
+      };
+
+      // EVENT HANDLER: copy email with Clipboard API + safe fallback
+      const handleCopyEmail = async () => {
+        let didCopy = false;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(email);
+            didCopy = true;
+          } catch (err) {
+            didCopy = false;
+          }
+        }
+
+        // Fallback for local file:// origins or older browsers
+        if (!didCopy) {
+          try {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            tempInput.setAttribute("readonly", "");
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            didCopy = document.execCommand("copy");
+            document.body.removeChild(tempInput);
+          } catch (err) {
+            didCopy = false;
+          }
+        }
+
+        if (didCopy) {
+          setCopied(true);
+          onNotify(`Email copied: ${email}`);
+          if (copyResetRef.current) clearTimeout(copyResetRef.current);
+          copyResetRef.current = setTimeout(() => setCopied(false), 2200);
+        } else {
+          onNotify(`Copy manually: ${email}`);
+        }
+      };
+
+      // EVENT HANDLER: graceful message when social placeholder isn't set yet
+      const handlePlaceholderClick = (platform) => {
+        onNotify(`${platform} URL placeholder — update PROFILE_DATA in index.html`);
+      };
+
+      const mutedText = isDark ? "text-slate-400" : "text-slate-600";
+      const bodyText = isDark ? "text-slate-300" : "text-slate-700";
+      const headingText = isDark ? "text-white" : "text-slate-900";
+      const dividerColor = isDark ? "border-slate-800/90" : "border-slate-200/90";
+
+      return (
+        <article
+          aria-label={`${name} developer profile card`}
+          className={`relative z-10 w-full max-w-[460px] rounded-3xl overflow-hidden animate-card-enter theme-transition ${
+            isDark ? "card-dark" : "card-light"
+          }`}
+        >
+          {/* Decorative Cover Banner */}
+          <div className={`relative h-28 sm:h-32 w-full ${isDark ? "cover-dark" : "cover-light"} theme-transition`}>
+            <div className="absolute inset-0 cover-grid" aria-hidden="true" />
+            {/* Subtle top-right internship label */}
+            <div className="relative z-10 flex items-center justify-between px-5 pt-4">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-blue-100 bg-white/10 border border-white/15 backdrop-blur-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" aria-hidden="true" />
+                ApnoAI Intern
+              </span>
+            </div>
+          </div>
+
+          {/* Main Card Body */}
+          <div className="px-5 sm:px-7 pb-6">
+            {/* Profile Header: Avatar + Connect Button */}
+            <header className="-mt-12 sm:-mt-14 mb-5">
+              <div className="flex items-end justify-between gap-3 mb-4">
+                <Avatar src={avatar} name={name} initials={initials} isDark={isDark} />
+
+                <ContactButton
+                  onClick={handleConnectToggle}
+                  variant={isConnected ? "connected" : "secondary"}
+                  isDark={isDark}
+                  ariaLabel={isConnected ? `Connected with ${name}. Click to disconnect.` : `Connect with ${name}`}
+                  ariaPressed={isConnected}
+                  className="text-xs sm:text-sm py-2 px-3.5"
+                >
+                  {isConnected ? (
+                    <>
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      Connected
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <line x1="19" y1="8" x2="19" y2="14" />
+                        <line x1="22" y1="11" x2="16" y2="11" />
+                      </svg>
+                      Connect
+                    </>
+                  )}
+                </ContactButton>
+              </div>
+
+              {/* Name, Title, Role */}
+              <h1 className={`font-display text-2xl sm:text-[26px] font-bold tracking-tight leading-tight ${headingText}`}>
+                {name}
+              </h1>
+              <p className={`text-sm sm:text-[15px] font-medium mt-1 ${isDark ? "text-blue-400" : "text-blue-700"}`}>
+                {role}
+              </p>
+              <p className={`text-xs sm:text-sm mt-0.5 ${mutedText}`}>
+                {title} · {education}
+              </p>
+
+              {/* College & Location metadata */}
+              <div className={`mt-3 space-y-1.5 text-xs ${mutedText}`}>
+                <p className="flex items-start gap-1.5">
+                  <svg className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                  <span>{college}</span>
+                </p>
+                <p className="flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5 flex-shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>{location}</span>
+                </p>
+              </div>
+
+              {/* Availability Status Badge */}
+              <div className="mt-3.5">
+                <AvailabilityBadge text={availability} isDark={isDark} />
+              </div>
+            </header>
+
+            <hr className={`border-t ${dividerColor} my-5`} />
+
+            {/* About Section */}
+            <section aria-labelledby="about-heading" className="mb-5">
+              <h2
+                id="about-heading"
+                className={`text-[11px] font-semibold uppercase tracking-widest mb-2 ${
+                  isDark ? "text-slate-400" : "text-slate-500"
+                }`}
+              >
+                About
+              </h2>
+              <p className={`text-sm leading-relaxed ${bodyText}`}>
+                {bio}
+              </p>
+            </section>
+
+            {/* Technical Skills Section */}
+            <section aria-labelledby="skills-heading" className="mb-6">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <h2
+                  id="skills-heading"
+                  className={`text-[11px] font-semibold uppercase tracking-widest ${
+                    isDark ? "text-slate-400" : "text-slate-500"
+                  }`}
+                >
+                  Core Skills
+                </h2>
+                {additionalSkills && additionalSkills.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreSkills((prev) => !prev)}
+                    aria-expanded={showMoreSkills}
+                    aria-controls="more-skills-panel"
+                    className={`inline-flex items-center gap-1 text-xs font-medium rounded-md px-1.5 py-0.5 transition-colors cursor-pointer ${
+                      isDark
+                        ? "text-blue-400 hover:text-blue-300"
+                        : "text-blue-700 hover:text-blue-800"
+                    }`}
+                  >
+                    <span>{showMoreSkills ? "Show less" : `+${additionalSkills.length} more`}</span>
+                    <svg
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${showMoreSkills ? "rotate-180" : ""}`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                )}
+              </div>
+
+              {/* Primary Skills (Java, React, JavaScript) */}
+              <div className="flex flex-wrap gap-2">
+                {primarySkills.map((skill) => (
+                  <SkillBadge key={skill} skill={skill} isDark={isDark} primary={true} />
+                ))}
+              </div>
+
+              {/* Conditional rendering: optional expanded additional skills */}
+              {showMoreSkills && (
+                <div
+                  id="more-skills-panel"
+                  className={`mt-3 pt-3 border-t border-dashed ${dividerColor}`}
+                >
+                  <p className={`text-[11px] font-medium mb-2 ${mutedText}`}>
+                    Additional Technologies &amp; Fundamentals
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {additionalSkills.map((skill) => (
+                      <SkillBadge key={skill} skill={skill} isDark={isDark} primary={false} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* Contact Actions Section */}
+            <section aria-label="Contact actions" className="mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5">
+                <ContactButton
+                  href={social.email}
+                  variant="primary"
+                  isDark={isDark}
+                  ariaLabel={`Send email to ${email}`}
+                  className="w-full"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  Contact Me
+                </ContactButton>
+
+                <ContactButton
+                  onClick={handleCopyEmail}
+                  variant="secondary"
+                  isDark={isDark}
+                  ariaLabel={`Copy email address ${email}`}
+                  className="w-full sm:w-auto"
+                >
+                  {copied ? (
+                    <>
+                      <svg className="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      Copy Email
+                    </>
+                  )}
+                </ContactButton>
+              </div>
+            </section>
+
+            {/* Social Connections */}
+            <nav aria-label="Social links" className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex items-center gap-2.5">
+                <SocialLink
+                  label="GitHub"
+                  href={social.github}
+                  isDark={isDark}
+                  isExternal={true}
+                  onPlaceholderClick={handlePlaceholderClick}
+                  icon={
+                    <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                  }
+                />
+                <SocialLink
+                  label="LinkedIn"
+                  href={social.linkedin}
+                  isDark={isDark}
+                  isExternal={true}
+                  onPlaceholderClick={handlePlaceholderClick}
+                  icon={
+                    <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                  }
+                />
+                <SocialLink
+                  label={`Email ${name}`}
+                  href={social.email}
+                  isDark={isDark}
+                  isExternal={false}
+                  icon={
+                    <svg className="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  }
+                />
+              </div>
+
+              <span className={`text-[11px] truncate max-w-[55%] text-right ${mutedText}`} title={email}>
+                {email}
+              </span>
+            </nav>
+
+            {/* Footer */}
+            <footer className={`mt-6 pt-4 border-t ${dividerColor} text-center`}>
+              <p className={`text-xs font-medium ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                {footerCredit}
+              </p>
+              <p className={`text-[11px] mt-0.5 ${isDark ? "text-slate-500" : "text-slate-500"}`}>
+                {footerMeta}
+              </p>
+            </footer>
+          </div>
+        </article>
+      );
+    }
+
+    // =========================================================================
+    // COMPONENT: App (Root container)
+    // Manages global theme state (with localStorage persistence) and toast state.
+    // =========================================================================
+    function App() {
+      // STATE: theme mode initialized from localStorage (defaults to dark)
+      const [isDark, setIsDark] = useState(readSavedTheme);
+
+      // STATE: toast notification message string (empty = hidden)
+      const [toastMessage, setToastMessage] = useState("");
+      const toastTimerRef = useRef(null);
+
+      // Sync theme preference to localStorage whenever isDark changes
+      useEffect(() => {
+        writeSavedTheme(isDark);
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+      }, [isDark]);
+
+      // Cleanup toast timer on unmount
+      useEffect(() => {
+        return () => {
+          if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        };
+      }, []);
+
+      // EVENT HANDLER: show temporary notification toast
+      const showToast = useCallback((message) => {
+        setToastMessage(message);
+        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = setTimeout(() => setToastMessage(""), 2800);
+      }, []);
+
+      // EVENT HANDLER: toggle dark/light theme
+      const handleToggleTheme = () => {
+        setIsDark((prev) => !prev);
+      };
+
+      return (
+        <main
+          className={`relative min-h-screen w-full flex flex-col items-center justify-center px-3.5 py-12 sm:px-6 sm:py-16 theme-transition ${
+            isDark ? "canvas-dark text-white" : "canvas-light text-slate-900"
+          }`}
+        >
+          {/* Subtle decorative ambient background lights */}
+          <div
+            aria-hidden="true"
+            className={`ambient-orb w-72 h-72 -top-20 -left-16 ${
+              isDark ? "bg-blue-600/15" : "bg-blue-400/20"
+            }`}
+          />
+          <div
+            aria-hidden="true"
+            className={`ambient-orb ambient-orb-secondary w-80 h-80 -bottom-24 -right-16 ${
+              isDark ? "bg-cyan-600/12" : "bg-sky-300/25"
+            }`}
+          />
+
+          {/* Theme Switcher */}
+          <ThemeToggle isDark={isDark} onToggle={handleToggleTheme} />
+
+          {/* Main Profile Card (data passed via props) */}
+          <ProfileCard
+            {...PROFILE_DATA}
+            isDark={isDark}
+            onNotify={showToast}
+          />
+
+          {/* Accessible Toast Notification */}
+          <ToastNotification message={toastMessage} isDark={isDark} />
+        </main>
+      );
+    }
+
+    // Mount the React 18 application into #root
+    const rootElement = document.getElementById("root");
+    ReactDOM.createRoot(rootElement).render(<App />);
+  </script>
+</body>
+</html>
